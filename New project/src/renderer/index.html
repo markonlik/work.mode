@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work Mode</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Work Mode</p>
+          <h1>Сценарии под один клик</h1>
+          <p class="subtitle">Закрывай все лишнее и открывай нужные приложения мгновенно.</p>
+        </div>
+        <button class="ghost" id="addScenario">+ Новый сценарий</button>
+      </header>
+
+      <main class="layout">
+        <section class="card scenarios">
+          <h2>Сценарии</h2>
+          <div id="scenarioList" class="scenario-list"></div>
+        </section>
+
+        <section class="card editor">
+          <div class="editor-header">
+            <div>
+              <h2 id="scenarioTitle">Work</h2>
+              <p class="hint">Настройка сценария</p>
+            </div>
+            <button class="danger" id="deleteScenario">Удалить</button>
+          </div>
+
+          <div class="field">
+            <label>Название</label>
+            <input type="text" id="scenarioName" placeholder="Работа" />
+          </div>
+
+          <div class="field">
+            <label>Приложения, которые открыть</label>
+            <textarea id="openApps" rows="5" placeholder="По одному на строку"></textarea>
+            <p class="meta">macOS: имена приложений как в Finder. Windows: путь к .exe или имя приложения.</p>
+          </div>
+
+          <div class="field">
+            <label>Белый список (не закрывать)</label>
+            <textarea id="whitelist" rows="4" placeholder="По одному на строку"></textarea>
+            <p class="meta">Системные процессы уже защищены автоматически.</p>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="runScenario">Запустить сценарий</button>
+            <button class="secondary" id="closeAll">Закрыть все кроме белого списка</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
